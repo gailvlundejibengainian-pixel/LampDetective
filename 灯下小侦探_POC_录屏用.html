@@ -1,0 +1,760 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>灯下小侦探 · 我家那盏灯开对了吗</title>
+<style>
+:root{
+  --ink:#23262b; --muted:#6b716f; --brand:#123b3a; --brand2:#127a62;
+  --bg:#f4f1ea; --card:#ffffff; --line:#dcd5c6; --soft:#eef5f1;
+  --warn:#a33a2b; --gold:#f4c95d; --amber:#fbf3e3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Microsoft YaHei","PingFang SC","Hiragino Sans GB",Arial,sans-serif;
+  font-size:15px;line-height:1.65;-webkit-text-size-adjust:100%}
+header{background:var(--brand);color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+header .tt{font-size:19px;font-weight:800;letter-spacing:.02em}
+header .en{font-size:12px;opacity:.72;margin-top:1px}
+header .sp{flex:1}
+header .tag{font-size:11.5px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  border-radius:20px;padding:3px 11px;white-space:nowrap}
+.lang{display:flex;background:rgba(255,255,255,.12);border-radius:7px;overflow:hidden}
+.lang button{border:0;background:transparent;color:#fff;padding:6px 15px;font-size:13px;cursor:pointer}
+.lang button.on{background:var(--gold);color:#20302e;font-weight:800}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.steps{display:flex;gap:5px;margin:0 0 16px}
+.steps div{flex:1;text-align:center;font-size:11.5px;padding:8px 2px;border-radius:6px;background:#e7e2d7;color:#7c807a}
+.steps div.on{background:var(--brand);color:#fff;font-weight:700}
+.steps div.done{background:var(--brand2);color:#fff}
+section{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:20px 22px;margin-bottom:16px}
+h2{margin:0 0 4px;font-size:17px;color:var(--brand)}
+h2 .n{display:inline-block;background:var(--brand);color:#fff;width:23px;height:23px;line-height:23px;
+  text-align:center;border-radius:50%;font-size:12.5px;margin-right:9px;vertical-align:2px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 15px}
+.hi{background:var(--soft);border-left:4px solid var(--brand2);padding:10px 13px;font-size:13px;margin:0 0 15px;border-radius:0 5px 5px 0}
+.warnbox{background:var(--amber);border:1px solid #e6cf9c;border-radius:6px;padding:10px 13px;font-size:12.5px;color:#6a5426}
+button{font-family:inherit}
+.btn{display:inline-block;border:0;border-radius:7px;padding:10px 18px;font-size:14px;cursor:pointer;
+  background:var(--brand);color:#fff;font-weight:700}
+.btn:hover{background:#0d5750}
+.btn.sec{background:#e9e5da;color:#3c423f}
+.btn.gold{background:var(--gold);color:#23302f}
+.btn:disabled{background:#c9c5bb;color:#f5f5f5;cursor:not-allowed}
+.btn.sm{padding:7px 12px;font-size:12.5px}
+.drop{border:2px dashed #bdb5a2;border-radius:9px;padding:26px 16px;text-align:center;background:#faf8f2;cursor:pointer}
+.drop:hover,.drop.over{border-color:var(--brand2);background:#f0f7f3}
+.drop .big{font-size:16px;font-weight:700;color:var(--brand)}
+.drop .s{font-size:12.5px;color:var(--muted);margin-top:4px}
+input[type=file]{display:none}
+#photo{display:none;width:100%;border-radius:7px;margin-top:12px;border:1px solid var(--line)}
+.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:260px;margin:12px 0}
+.grid9 .c{border:1px solid var(--line);border-radius:5px;padding:9px 4px;text-align:center;font-size:12px;color:#3a3f3c}
+.grid9 .c b{display:block;font-size:15px;color:var(--brand)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:9px;margin:12px 0}
+.kv .it{border:1px solid var(--line);border-radius:6px;padding:9px 11px;background:#fbfaf6}
+.kv .it span{display:block;font-size:11.5px;color:var(--muted)}
+.kv .it b{font-size:17px;color:var(--brand)}
+.kv .it b.sm2{font-size:14px}
+.kv .it small{font-size:11px;font-weight:400;color:var(--muted);margin-left:3px}
+.clues{margin:10px 0 0;padding-left:20px;font-size:13px}
+.clues li{margin:5px 0}
+.q{border:1px solid var(--line);border-radius:7px;padding:12px 14px;margin-bottom:9px}
+.q .qt{font-weight:700;font-size:14.5px;margin-bottom:9px}
+.q .qt em{font-style:normal;color:var(--brand2);margin-right:7px}
+.opts{display:flex;gap:7px;flex-wrap:wrap}
+.opts button{border:1px solid var(--line);background:#faf9f5;border-radius:6px;padding:7px 15px;
+  font-size:13px;cursor:pointer;color:#3d433f}
+.opts button.sel{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.opts button.sel.no{background:var(--warn);border-color:var(--warn)}
+.opts button.sel.mb{background:#8a7a52;border-color:#8a7a52}
+.why{font-size:12px;color:var(--muted);margin-top:8px;cursor:pointer;text-decoration:underline dotted}
+.whytxt{display:none;font-size:12.3px;color:#5a605c;background:#f6f4ed;border-radius:5px;padding:8px 11px;margin-top:7px}
+.whytxt.show{display:block}
+.clue{font-size:12px;color:#7a6227;background:var(--amber);border-radius:4px;padding:5px 9px;margin-top:8px;display:inline-block}
+.luxgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:380px;margin:12px 0}
+.luxgrid label{font-size:11.5px;color:var(--muted);display:block;margin-bottom:3px}
+.luxgrid input{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px;font-size:14px;
+  font-family:inherit;background:#fbfaf6}
+.result{border-radius:7px;padding:12px 15px;margin-top:12px;font-size:14px;font-weight:700}
+.result.bad{background:#fbeae6;color:#8d3324}
+.result.mid{background:#fbf3e3;color:#7d6320}
+.result.good{background:#e8f4ee;color:#0f644f}
+.result.na{background:#eeece6;color:#666b67}
+.card{border:2px solid var(--brand);border-radius:9px;padding:24px 26px;background:#fff;margin-top:14px}
+.card h3{margin:0 0 2px;font-size:20px;color:var(--brand)}
+.card .cen{font-size:12px;color:var(--muted);margin:0 0 14px}
+.card table{width:100%;border-collapse:collapse;font-size:13px;margin-bottom:14px}
+.card th,.card td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+.card th{background:#f3f0e7;width:31%;font-weight:700}
+.onething{background:var(--soft);border-left:5px solid var(--brand2);padding:13px 16px;margin:14px 0;font-size:16px;font-weight:800;color:var(--brand)}
+.more{background:#fbf8f0;border:1px solid #e6dcc4;border-radius:7px;padding:12px 15px;margin:13px 0;font-size:13px}
+.moreT{font-weight:800;color:var(--brand);margin-bottom:6px}
+.more ol{margin:0 0 0 18px;padding:0}
+.more li{margin:7px 0}
+.mh{font-size:12px;color:#5f6560}
+.moreN{font-size:12px;color:#7a6227;margin-top:9px}
+.disclaim{font-size:11.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin-top:14px}
+.reclist{margin-top:14px;font-size:13px}
+.recitem{border:1px solid var(--line);border-radius:6px;padding:9px 11px;margin-bottom:7px;display:flex;gap:10px;align-items:center}
+.recitem .sp{flex:1}
+.cmp{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+.cmp th,.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+.cmp th{background:#f3f0e7}
+details{border:1px solid var(--line);border-radius:8px;background:#fff;padding:0 18px;margin-bottom:14px}
+summary{cursor:pointer;padding:13px 0;font-weight:700;color:var(--brand);font-size:14px}
+details .body{padding:0 0 16px;font-size:12.8px;color:#4f5551}
+details .body li{margin:5px 0}
+.foot{text-align:center;color:var(--muted);font-size:11.5px;padding:8px 0 20px}
+.hidden{display:none!important}
+/* 铭牌小助手 */
+.labelbox{border:1px dashed #bdb5a2;border-radius:8px;background:#faf8f2;padding:15px 16px;margin-top:16px}
+.lbt{font-weight:800;color:var(--brand);font-size:14.5px}
+.lbs{font-size:12.3px;color:var(--muted);margin:5px 0 11px}
+.drop.small{padding:14px 10px}
+.drop.small .big{font-size:14px}
+#lbPhoto{display:none;width:100%;max-width:340px;border-radius:6px;margin:10px 0;border:1px solid var(--line)}
+.lbfoundtitle{font-size:12.5px;font-weight:700;color:var(--brand);margin:12px 0 7px}
+.lbfound{display:flex;flex-wrap:wrap;gap:7px}
+.chk{font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:6px;padding:6px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.chk.on{background:var(--soft);border-color:var(--brand2);color:var(--brand);font-weight:700}
+.chk input{margin:0}
+.lbl{display:block;font-size:12.3px;color:var(--muted);margin:10px 0 4px}
+.lbi{width:100%;border:1px solid var(--line);border-radius:6px;padding:9px 11px;font-size:13.5px;font-family:inherit;background:#fff}
+@media(max-width:600px){
+  .wrap{padding:12px 10px 40px} section{padding:16px 14px}
+  header{padding:11px 13px} header .tt{font-size:16px}
+  .grid9{max-width:100%} .luxgrid{max-width:100%} .card{padding:16px}
+  .steps div{font-size:10px}
+}
+@page{size:A4;margin:13mm}
+@media print{
+  body{background:#fff}
+  header,.steps,.no-print,details,.reclist,.cmp{display:none!important}
+  #s1,#s2,#s3,#s4{display:none!important}
+  .wrap{max-width:none;padding:0}
+  #s5{border:0;padding:0;margin:0;page-break-after:auto}
+  #s5>h2,#s5>.sub{display:none}
+  #s5 .card{border:1px solid #999}
+}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="tt" data-i18n="title">灯下小侦探 · 我家那盏灯开对了吗</div>
+    <div class="en" id="hEn">Lamp Detective: Is Our Light On Right?</div>
+  </div>
+  <div class="sp"></div>
+  <div class="tag" data-i18n="localTag">本机运行 · 照片不上传</div>
+  <div class="lang"><button id="bZh" class="on" onclick="setLang('zh')">中文</button><button id="bEn" onclick="setLang('en')">English</button></div>
+</header>
+
+<div class="wrap">
+<div class="steps no-print" id="steps"></div>
+
+<!-- STEP 1 -->
+<section id="s1">
+  <h2><span class="n">1</span><span data-i18n="s1t">拍一张我的书桌</span></h2>
+  <p class="sub" data-i18n="s1s">用手机拍一张正在写作业的桌面，或直接选一张已经拍好的照片。照片只在这台设备里处理，不上传、不保存。</p>
+  <div class="drop" id="drop">
+    <div class="big" data-i18n="s1big">点这里拍照 / 选择照片</div>
+    <div class="s" data-i18n="s1small">手机会打开相机或相册 · 也可以把图片拖进来 · 只拍桌面，不要拍人脸</div>
+  </div>
+  <input type="file" id="file" accept="image/*" capture="environment">
+  <img id="photo" alt="desk photo">
+  <div id="rechoose" class="hidden" style="margin-top:10px">
+    <button class="btn sec sm" onclick="document.getElementById('file').click()" data-i18n="s1again">换一张照片</button>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section id="s2">
+  <h2><span class="n">2</span><span data-i18n="s2t">看看照片里的光是怎么分布的</span></h2>
+  <p class="sub" data-i18n="s2s">上传照片后，网页会真的把图片分成九格、算出每一格的相对亮度。这些数字会随着你换的照片而变，不是写好的结果。</p>
+  <div id="s2empty" class="warnbox" data-i18n="s2empty">还没有照片。先在第 1 步选一张，这里会自动出现分析结果。</div>
+  <div id="s2body" class="hidden">
+    <div class="grid9" id="cells"></div>
+    <div class="kv" id="kvs"></div>
+    <div><b data-i18n="s2clue">从这张照片里看到的线索</b></div>
+    <ul class="clues" id="clues"></ul>
+    <div class="warnbox" style="margin-top:12px" data-i18n-html="s2limit"></div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section id="s3">
+  <h2><span class="n">3</span><span data-i18n="s3t">五道是非题，我自己来判</span></h2>
+  <p class="sub" data-i18n="s3s">看着照片，一题一题自己点。上面的分析只是线索，最后的判断是我做的。</p>
+  <div id="qs"></div>
+  <div class="hi" id="qprog">0 / 5</div>
+
+  <div class="labelbox" id="labelBox">
+    <div class="lbt" data-i18n="lbT">第 5 题的小助手：拍一下灯上的小标签</div>
+    <p class="lbs" data-i18n="lbS">翻过台灯，把铭牌拍清楚。只拍铭牌，别把品牌名和公司名拍进去（或用手指挡一下）。我们只记「找到了什么」，不评价灯合不合格。</p>
+    <div class="drop small" id="lbDrop">
+      <div class="big" data-i18n="lbBig">点这里拍铭牌 / 选一张铭牌照片</div>
+    </div>
+    <input type="file" id="lbFile" accept="image/*" capture="environment">
+    <img id="lbPhoto" alt="lamp label">
+    <div class="lbfoundtitle" data-i18n="lbFound">我在小标签上找到了什么（可以多选）</div>
+    <div class="lbfound" id="lbFound"></div>
+    <label class="lbl" data-i18n="lbNote">我想记下来的话</label>
+    <input type="text" id="lbNote" class="lbi" oninput="LABEL.note=this.value" placeholder="">
+    <div class="warnbox" style="margin-top:11px" data-i18n-html="lbWarn"></div>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section id="s4">
+  <h2><span class="n">4</span><span data-i18n="s4t">照度：用照度计 App 读数，自己填</span></h2>
+  <p class="sub" data-i18n="s4s">这个网页不自带照度计。请另外装一个免费的照度计 App，在桌面九个位置各读一次，把数字填进来。没装也可以跳过，体检卡照样能生成。</p>
+  <div class="luxgrid" id="luxgrid"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button class="btn sm" onclick="calcLux()" data-i18n="s4calc">算一算</button>
+    <button class="btn sec sm" onclick="skipLux()" data-i18n="s4skip">跳过，不测照度</button>
+  </div>
+  <div id="luxout"></div>
+  <div class="warnbox" style="margin-top:11px" data-i18n-html="s4limit"></div>
+</section>
+
+<!-- STEP 5 -->
+<section id="s5">
+  <h2><span class="n">5</span><span data-i18n="s5t">生成我的书桌体检卡</span></h2>
+  <p class="sub" data-i18n="s5s">把上面所有真实输入汇总成一张卡。可以打印，也可以存到这台电脑里，改完灯再测一次做前后对比。</p>
+  <div class="no-print" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <button class="btn gold" id="bGen" onclick="genCard()" data-i18n="s5gen">生成体检卡</button>
+    <button class="btn sec sm" onclick="window.print()" data-i18n="s5print">打印 / 另存为 PDF</button>
+    <span id="genHint" style="font-size:12.5px;color:var(--warn)"></span>
+  </div>
+  <div id="cardBox"></div>
+  <div class="no-print reclist hidden" id="recBox">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="btn sm" onclick="saveRec()" data-i18n="s5save">保存这次记录</button>
+      <button class="btn sec sm" onclick="compareRec()" data-i18n="s5compare">对比选中的两条</button>
+    </div>
+    <div id="recList"></div>
+    <div id="cmpBox"></div>
+  </div>
+</section>
+
+<details class="no-print">
+  <summary data-i18n="techT">技术说明与局限（给家长和评委看）</summary>
+  <div class="body" data-i18n-html="techB"></div>
+</details>
+<details class="no-print">
+  <summary data-i18n="logT">版本迭代记录</summary>
+  <div class="body" data-i18n-html="logB"></div>
+</details>
+
+<div class="foot" data-i18n="foot">灯下小侦探 · 科学开电灯，从今天开始 ｜ 不测视力 · 不预测度数 · 照片只在本机处理</div>
+</div>
+
+<script>
+/* ============ 双语字典 ============ */
+var I18N={
+zh:{
+ title:"灯下小侦探 · 我家那盏灯开对了吗", localTag:"本机运行 · 照片不上传",
+ steps:["拍照","看光","判 5 题","填照度","出体检卡"],
+ s1t:"拍一张我的书桌",
+ s1s:"用手机拍一张正在写作业的桌面，或直接选一张已经拍好的照片。照片只在这台设备里处理，不上传、不保存。",
+ s1big:"点这里拍照 / 选择照片",
+ s1small:"手机会打开相机或相册 · 也可以把图片拖进来 · 只拍桌面，不要拍人脸",
+ s1again:"换一张照片",
+ s2t:"看看照片里的光是怎么分布的",
+ s2s:"上传照片后，网页会真的把图片分成九格、算出每一格的相对亮度。这些数字会随着你换的照片而变，不是写好的结果。",
+ s2empty:"还没有照片。先在第 1 步选一张，这里会自动出现分析结果。",
+ s2cell:"第 {n} 格", s2avg:"画面平均亮度", s2max:"最亮的一格", s2min:"最暗的一格",
+ s2ratio:"明暗比（最亮÷最暗）", s2spread:"明暗起伏", s2unit:"相对值 0–255，不是 lux",
+ s2clue:"从这张照片里看到的线索",
+ clEven:"九格的亮度差不太大，画面里没有特别扎眼的一块亮斑。",
+ clSpot:"最亮的是第 {n} 格，亮度约为最暗格的 {r} 倍：画面里可能有一块局部过亮的光斑。",
+ clDark:"整张照片看起来偏暗（相对值 {a}），但手机会自动调亮或调暗，所以不能靠这个判断灯够不够亮。",
+ clBright:"整张照片看起来比较亮（相对值 {a}），同样会受手机自动曝光影响，仅供参考。",
+ clTop:"亮区偏在画面上方，可以留意一下台灯是不是离本子太近。",
+ clMid:"明暗起伏 {v}，画面内亮度分布有明显落差，可以对照第 4 题再看看。",
+ s2limit:"<b>这一步只做一件事：</b>算出「同一张照片里，哪一块相对亮、哪一块相对暗」。它<b>不测照度、不换算 lux、不判断够不够 300 lx</b>，也不是多模态大模型在读图。手机的自动曝光和自动白平衡会让绝对亮度失真，所以只有「画面内部的相对分布」才有参考意义。正式版会把读图交给多模态模型（由后端代理调用，密钥不进前端）。",
+ s3t:"五道是非题，我自己来判",
+ s3s:"看着照片，一题一题自己点。上面的分析只是线索，最后的判断是我做的。",
+ qs:["房间大灯和台灯一起开着吗？","台灯在不写字那只手那边的前面吗？","手的影子没有压住我正在写的字吧？","桌面光线匀不匀，没有一块特别亮一块特别暗吧？","灯上小标签能找到 3C 和 AA 级吗？"],
+ whys:[
+  "《儿童青少年近视防控三十问答（2024 年版）》Q13：晚上学习，台灯之外还应使用背景辅助光源。抬头看一眼头顶的灯亮没亮。",
+  "右手写字→灯在左前方；左手写字→灯在右前方。要坐在平时写字的位子上看，不能从拍照的角度看。",
+  "真的握笔写两行，低头看影子落在哪儿。压住字，就要挪灯或转一下本子。",
+  "铺一张白纸看有没有亮斑和暗角。想更细一点，就用第 4 步的九格照度读数。",
+  "翻过台灯看铭牌，或看说明书、电源适配器。找不到就记下来去问家长，不要自己下结论说灯不合格。"
+ ],
+ yes:"是", no:"不是", unsure:"不确定", why:"为什么问这个？",
+ lbT:"第 5 题的小助手：拍一下灯上的小标签",
+ lbS:"翻过台灯，把铭牌拍清楚。只拍铭牌，别把品牌名和公司名拍进去（或用手指挡一下）。我们只记「找到了什么」，不评价灯合不合格。",
+ lbBig:"点这里拍铭牌 / 选一张铭牌照片",
+ lbFound:"我在小标签上找到了什么（可以多选）",
+ lbF1:"3C / CCC", lbF2:"AA 级", lbF3:"Ra 或显色指数", lbF4:"色温（比如 4000K）",
+ lbF5:"只有功率、电压、电池容量", lbF6:"什么都没找到 / 看不清",
+ lbNote:"我想记下来的话", lbNotePh:"例如：两盏灯都只有功率和电压，找不到 3C 和 AA 级",
+ lbWarn:"<b>找不到很正常，不是灯不合格。</b>3C 有可能印在电源适配器或说明书上；A/AA 级是推荐性分级，不是强制标注。记下来去问家长就好。<b>第 5 题还是由你自己点</b>，这里只是帮你记。这一版是<b>我自己认字、自己勾</b>，正式版才会让 OCR 帮忙读铭牌。",
+ clueFrom:"图像分析线索：{t} 最后还是由我自己判断。",
+ s4t:"照度：用照度计 App 读数，自己填",
+ s4s:"这个网页不自带照度计。请另外装一个免费的照度计 App，在桌面九个位置各读一次，把数字填进来。没装也可以跳过，体检卡照样能生成。",
+ s4cell:"第 {n} 点（lx）", s4calc:"算一算", s4skip:"跳过，不测照度",
+ s4filled:"已填 {n} / 9 个点", s4avgL:"平均值", s4minL:"最低", s4maxL:"最高", s4ratioL:"极差比（最高÷最低）",
+ s4dim:"平均不到 300 lx，可能偏暗", s4uneven:"平均够亮，但九个点不太均匀", s4ok:"大致够亮，也比较均匀",
+ s4few:"至少要填 3 个点才能算，现在只有 {n} 个。", s4skipmsg:"这次没有测照度。",
+ s4limit:"<b>为什么不让网页自己测亮度？</b>浏览器读不到环境光传感器；用手机摄像头反推照度会受自动曝光、自动白平衡、HDR 干扰，室内平均相对误差约 27%（Applied Sciences 2021, 11(16):7566），市面成熟测光 App 也自述约 ±15–20%。所以照度<b>必须由外部照度计读数、人工填进来</b>，网页只做平均和均匀度计算。300 lx 是《近视防治指南（2026 年版）》的参考阈值，家庭自测属粗略估计，<b>不是认证检测，也不能用来判定合规</b>。",
+ s5t:"生成我的书桌体检卡",
+ s5s:"把上面所有真实输入汇总成一张卡。可以打印，也可以存到这台电脑里，改完灯再测一次做前后对比。",
+ s5gen:"生成体检卡", s5print:"打印 / 另存为 PDF", s5save:"保存这次记录", s5compare:"对比选中的两条",
+ s5need:"还有 {n} 道题没答；照度没测也可以生成。", s5ready:"五题都答完了，可以生成。",
+ s5saved:"已保存 {n} 条记录（只存在这台设备的浏览器里）。", s5norec:"还没有保存过记录。",
+ cTitle:"我的书桌体检卡", cSub:"Lamp Detective · Desk Check Card ｜ 灯下小侦探",
+ cTime:"测量时间", cPhoto:"照片", cPhotoYes:"真实照片（本机处理）", cPhotoNo:"未上传照片",
+ cImg:"照片里的光分布", cImgNo:"未分析",
+ cAns:"五道检查题", cLux:"九格照度", cLuxNo:"未测（已跳过）",
+ cLabel:"小标签（铭牌）", cLabelNo:"没拍铭牌", cLabelYes:"拍了铭牌",
+ cOne:"今天要改的一件事", cBasis:"依据", cHow:"怎么改",
+ moreT:"这次我还看到 {n} 件（留到下次改）", moreN:"一次先改一件，改完再拍一张照片测一次，就能看到变化。",
+ moreNone:"这次没有别的发现啦。", moreItem:"第 {n} 题",
+ cDisclaim:"本卡只记录用光习惯与环境，不记视力、度数、诊断和年龄，不拍人脸，照片只在本机处理、不上传。照度读数为家庭粗略自测，非认证检测；图像亮度为相对值，不代表 lux。不是医疗建议，眼睛不舒服请到正规机构检查。",
+ one0:"五道题都做对了，今天保持就好。",
+ one1:"把房间大灯和台灯一起打开。",
+ one2:"把台灯挪到不写字那只手那边的前面。",
+ one3:"挪一下灯或转一下本子，别让手的影子压住正在写的字。",
+ one4:"让光线照到整张桌面，别只亮一小块。",
+ one5:"把小标签或说明书找出来；找不到就记下来，去问家长。",
+ how1:"写作业时抬头确认头顶的灯亮着，别只开台灯。",
+ how2:"右手写字放左前方，左手写字放右前方；坐在位子上再确认一次。",
+ how3:"握笔写两行，看影子落在哪；必要时把灯往外侧挪一点。",
+ how4:"把灯放远一点或调一下角度；也可以用第 4 步的九格读数看看哪里偏暗。",
+ how5:"翻看灯底铭牌、说明书或电源适配器；找不到不等于灯不合格，别自己下结论。",
+ basis:"GB/T 9473-2022、GB 40070-2021、《近视防治指南（2026 年版）》、《儿童青少年近视防控三十问答（2024 年版）》Q13",
+ recTag:"第 {n} 次", recPick:"选来对比", recNo:"未测", cmpTitle:"改前 / 改后对比（真实记录）",
+ cmpItem:"项目", cmpA:"第一条", cmpB:"第二条", cmpNeed:"请先勾选两条记录再对比。",
+ cmpAvg:"照度平均值", cmpRatio:"九格极差比", cmpPass:"五题通过数", cmpFix:"要改的项数", cmpOne:"要改的一件事", cmpImg:"画面明暗比", cmpLabel:"小标签记录",
+ techT:"技术说明与局限（给家长和评委看）",
+ techB:"<ol><li><b>哪些是真的：</b>照片由你本机上传；九格亮度是浏览器用 Canvas 逐像素算出来的，会随照片变化；五道题由孩子自己点；照度由外部 App 读数人工填写；平均值、均匀度、体检卡结论全部由代码按规则实时计算；记录存在本机 localStorage。</li><li><b>哪些是 POC 边界：</b>本版用「本地图像统计 + 孩子判断」完成读图这一步，<b>不是多模态大模型</b>。正式版由后端代理调用多模态模型，密钥不进前端。作品说明里会如实写清。</li><li><b>不做什么：</b>不测视力、不预测度数、不收集验光或眼轴数据、不拍人脸、不上传任何照片、不把像素亮度换算成 lux、不判定是否合规达到 300 lx。</li><li><b>依据：</b>手机相机估算照度室内平均相对误差约 27%（Applied Sciences 2021, 11(16):7566）；成熟测光 App 商店页自述照度估算约 ±15–20%、不同机型有差异。这两条是我们「不内置照度计」的量化理由。</li><li><b>合规：</b>整个页面是单个 HTML 文件，无外部脚本、无网络请求、无账号、无后台，断网可运行。数据不出这台设备。</li></ol>",
+ logT:"版本迭代记录",
+ logB:"<ol><li><b>v0.1（11/7）</b>：骨架，5 题人工勾选 + 9 格 lux 输入 + 双语体检卡，确认「AI 视觉判断 + lux 人工输入 + 网页算规则」的架构。</li><li><b>v1.0（11/9）</b>：加了演示用 MOCK 书桌图、预设 AI 结果、示例读数一键填充与录屏操作顺序 —— 是一个「讲解流程」的演示页。</li><li><b>v2.0（11/10）</b>：按家长要求改成真实 POC：撤掉全部预设结果与示例填充；上传真实照片后 Canvas 真实计算九格亮度；五题必须逐题作答；照度必须手填或明确跳过；结论由输入实时生成；新增本机记录与改前／改后真实数据对比。录视频时孩子是真的在用这个工具，不是在点演示按钮。</li><li><b>v2.1（11/10 晚 · 孩子试用发现）</b>：孩子指着九宫格统计说「<b>这个地方不一致</b>」——「最亮的一格」给的是格号，「最暗的一格」却给亮度数值。已统一成「第 N 格 (数值)」，并补算最暗格编号。</li><li><b>v2.2（11/10 晚 · 孩子试用发现）</b>：孩子看体检卡问「<b>每次只改一件事情？</b>」——答了好几题不对，卡上却只出现一条。保留「今天要改的一件事」主条目，新增「这次我还看到 N 件」列出其余发现，并写明「一次先改一件，改完再测一次」；记录与对比表加「要改的项数」。</li><li><b>下一步 v3</b>：接入后端代理的多模态模型做语义读图；补弹钢琴、长辈看手机两个场景；10 人调查汇总。</li></ol>",
+ foot:"灯下小侦探 · 科学开电灯，从今天开始 ｜ 不测视力 · 不预测度数 · 照片只在本机处理"
+},
+en:{
+ title:"Lamp Detective: Is Our Light On Right?", localTag:"Runs locally · photos never uploaded",
+ steps:["Photo","Light map","5 checks","Lux","Check card"],
+ s1t:"Take a photo of my desk",
+ s1s:"Take a photo of the desk while writing, or choose an existing one. The photo is processed only on this device; nothing is uploaded or stored remotely.",
+ s1big:"Tap to take or choose a photo",
+ s1small:"Opens the camera or photo library · you can also drag a file in · desk only, no faces",
+ s1again:"Choose another photo",
+ s2t:"See how light is spread across the photo",
+ s2s:"Once a photo is loaded, the page really divides it into nine cells and computes the relative brightness of each. The numbers change with the photo - they are not pre-written.",
+ s2empty:"No photo yet. Choose one in step 1 and the analysis appears here automatically.",
+ s2cell:"Cell {n}", s2avg:"Average brightness", s2max:"Brightest cell", s2min:"Darkest cell",
+ s2ratio:"Contrast (brightest / darkest)", s2spread:"Variation", s2unit:"relative 0-255, NOT lux",
+ s2clue:"Clues from this photo",
+ clEven:"The nine cells are fairly close in brightness; no obvious hot spot in the frame.",
+ clSpot:"Cell {n} is the brightest, about {r} times the darkest cell: there may be a local hot spot.",
+ clDark:"The whole photo looks dim (relative value {a}), but phone auto-exposure changes this - it cannot tell you whether the lamp is bright enough.",
+ clBright:"The whole photo looks bright (relative value {a}); phone auto-exposure affects this too, so it is only a hint.",
+ clTop:"The bright area sits toward the top of the frame; check whether the lamp is too close to the book.",
+ clMid:"Variation is {v}: brightness differs noticeably inside the frame. Compare this with check 4.",
+ s2limit:"<b>This step does exactly one thing:</b> work out which part of this one photo is relatively brighter or darker. It <b>does not measure illuminance, does not convert to lux, does not decide whether 300 lx is met</b>, and it is not a multimodal model reading the scene. Auto-exposure and auto white balance distort absolute brightness, so only the relative distribution inside the frame is meaningful. The production version hands image reading to a multimodal model through a backend proxy - no API key in the front end.",
+ s3t:"Five yes/no checks - I decide",
+ s3s:"Look at the photo and answer one by one. The analysis above only gives clues; the final judgement is mine.",
+ qs:["Are the room light and the desk lamp both on?","Is the lamp in front, on the side of my non-writing hand?","Is my hand shadow NOT covering the words I am writing?","Is the light even across the desk, with no very bright or very dark patch?","Can I find 3C and AA grade on the little label on the lamp?"],
+ whys:[
+  "Q13 of the 2024 official myopia-prevention Q&A: at night, use a background light in addition to the desk lamp. Look up and check the ceiling light.",
+  "Right-handed: lamp at front left. Left-handed: lamp at front right. Judge from your usual sitting position, not from the camera angle.",
+  "Actually write two lines with a pencil and look where the shadow falls. If it covers the words, move the lamp or turn the book.",
+  "Lay a white sheet on the desk and look for bright spots and dark corners. For more detail, use the nine lux readings in step 4.",
+  "Turn the lamp over and read the label, or check the manual or power adapter. If you cannot find them, note it down and ask a parent - do not conclude the lamp is unsafe."
+ ],
+ yes:"Yes", no:"No", unsure:"Not sure", why:"Why this question?",
+ lbT:"Helper for check 5: photograph the little label on the lamp",
+ lbS:"Turn the lamp over and get a clear shot of the rating label. Photograph the label only - keep brand and company names out of frame (or cover them with a finger). We only note what we found; we do not judge whether the lamp is safe or compliant.",
+ lbBig:"Tap to photograph or choose a label photo",
+ lbFound:"What I found on the label (select all that apply)",
+ lbF1:"3C / CCC", lbF2:"AA grade", lbF3:"Ra / colour rendering", lbF4:"Colour temperature (e.g. 4000K)",
+ lbF5:"Only power, voltage, battery capacity", lbF6:"Found nothing / cannot read it",
+ lbNote:"My own note", lbNotePh:"e.g. both lamps only show power and voltage, no 3C or AA grade",
+ lbWarn:"<b>Not finding them is normal - it does not mean the lamp is unsafe.</b> 3C may be printed on the power adapter or in the manual; A/AA grade is a voluntary classification, not a mandatory marking. Just note it down and ask a parent. <b>You still answer check 5 yourself</b> - this box only helps you remember. In this version <b>I read and tick the items myself</b>; the production version will let OCR read the label.",
+ clueFrom:"Image clue: {t} I still make the final call.",
+ s4t:"Illuminance: read a lux-meter app and type it in",
+ s4s:"This page does not include a lux meter. Install any free lux-meter app, read nine points on the desk and type the numbers in. You can skip this entirely - the check card still works.",
+ s4cell:"Point {n} (lx)", s4calc:"Calculate", s4skip:"Skip, no lux reading",
+ s4filled:"{n} / 9 points filled", s4avgL:"Average", s4minL:"Lowest", s4maxL:"Highest", s4ratioL:"Ratio (highest / lowest)",
+ s4dim:"Average below 300 lx - possibly too dim", s4uneven:"Average is fine, but the nine points are uneven", s4ok:"Roughly bright enough and fairly even",
+ s4few:"At least 3 points are needed; you have {n}.", s4skipmsg:"No illuminance reading this time.",
+ s4limit:"<b>Why doesn't the page measure brightness itself?</b> Browsers cannot read the ambient light sensor, and estimating lux from the camera is distorted by auto-exposure, auto white balance and HDR: indoor mean relative error is about 27% (Applied Sciences 2021, 11(16):7566), and a mature commercial light-meter app states about +/-15-20% on its store page. So lux must be read with an external meter and typed in; the page only computes average and evenness. 300 lx is a reference threshold from the 2026 national guideline. A home reading is a rough self-test, <b>not a certified measurement and not a compliance verdict</b>.",
+ s5t:"Make my desk check card",
+ s5s:"All the real inputs above are combined into one card. Print it, or save it on this device, then measure again after fixing the lamp and compare.",
+ s5gen:"Make check card", s5print:"Print / save as PDF", s5save:"Save this record", s5compare:"Compare two selected records",
+ s5need:"{n} checks are still unanswered. Skipping lux is fine.", s5ready:"All five checks answered - ready to generate.",
+ s5saved:"{n} record(s) saved, only in this browser on this device.", s5norec:"No records saved yet.",
+ cTitle:"My Desk Check Card", cSub:"Lamp Detective · Desk Check Card ｜ 灯下小侦探",
+ cTime:"Time", cPhoto:"Photo", cPhotoYes:"Real photo (processed locally)", cPhotoNo:"No photo uploaded",
+ cImg:"Light distribution in the photo", cImgNo:"Not analysed",
+ cAns:"Five checks", cLux:"Nine-point illuminance", cLuxNo:"Not measured (skipped)",
+ cLabel:"Rating label", cLabelNo:"No label photo", cLabelYes:"Label photo taken",
+ cOne:"One thing to fix today", cBasis:"Sources", cHow:"How to fix it",
+ moreT:"I also noticed {n} more thing(s) (for next time)", moreN:"Fix one thing at a time, then take another photo and measure again to see the change.",
+ moreNone:"Nothing else this time.", moreItem:"Check {n}",
+ cDisclaim:"This card records lighting habits and the environment only. No eyesight, prescription, diagnosis or age is recorded; no faces are photographed; photos are processed locally and never uploaded. Lux readings are rough home self-tests, not certified measurements, and image brightness is a relative value, not lux. This is not medical advice - see a qualified professional if eyes feel uncomfortable.",
+ one0:"All five checks passed - keep it up today.",
+ one1:"Turn on the room light together with the desk lamp.",
+ one2:"Move the lamp to the front, on the side of your non-writing hand.",
+ one3:"Move the lamp or turn the book so your hand shadow does not cover the words.",
+ one4:"Let the light reach the whole desk, not just one small patch.",
+ one5:"Find the little label or the manual; if you cannot, note it down and ask a parent.",
+ how1:"Look up before writing and make sure the ceiling light is on - not just the desk lamp.",
+ how2:"Right-handed: front left. Left-handed: front right. Sit down and check again.",
+ how3:"Write two lines and see where the shadow falls; move the lamp slightly outward if needed.",
+ how4:"Move the lamp a little farther away or change its angle; use the nine readings in step 4 to find the dim corner.",
+ how5:"Check the label under the lamp, the manual or the power adapter. Not finding it does not mean the lamp is unsafe - do not jump to conclusions.",
+ basis:"GB/T 9473-2022, GB 40070-2021, National Myopia Prevention and Treatment Guideline (2026), official myopia Q&A (2024) Q13",
+ recTag:"Record {n}", recPick:"Compare", recNo:"not measured", cmpTitle:"Before / after comparison (real records)",
+ cmpItem:"Item", cmpA:"First", cmpB:"Second", cmpNeed:"Select two records to compare.",
+ cmpAvg:"Average lux", cmpRatio:"Nine-point ratio", cmpPass:"Checks passed", cmpFix:"Items to fix", cmpOne:"One thing to fix", cmpImg:"Photo contrast", cmpLabel:"Label note",
+ techT:"Technical notes and limits (for parents and judges)",
+ techB:"<ol><li><b>What is real:</b> the photo is loaded locally; nine-cell brightness is computed pixel by pixel with Canvas and changes with the photo; the child answers all five checks; lux values are typed from an external meter; averages, evenness and the card conclusion are computed live by rules; records live in localStorage.</li><li><b>POC boundary:</b> this version uses local image statistics plus the child's judgement for the reading step - it is <b>not a multimodal model</b>. Production calls a multimodal model through a backend proxy, with no key in the front end. The AI-use statement discloses this honestly.</li><li><b>What we do not do:</b> no eyesight test, no myopia prediction, no prescription or axial-length data, no faces, no photo uploads, no converting pixel brightness into lux, no verdict on whether 300 lx is met.</li><li><b>Evidence:</b> camera-based illuminance estimation has about 27% mean relative error indoors (Applied Sciences 2021, 11(16):7566); a mature light-meter app states about +/-15-20% and notes differences between phone models. These quantify why we did not build our own lux meter.</li><li><b>Compliance:</b> one single HTML file, no external scripts, no network requests, no account, no backend, works offline. Data never leaves the device.</li></ol>",
+ logT:"Version changelog",
+ logB:"<ol><li><b>v0.1 (7 Nov)</b>: skeleton - five manual checks, nine lux inputs, bilingual card. Fixed the architecture: AI for visual judgement, human for lux, web page for rules.</li><li><b>v1.0 (9 Nov)</b>: added MOCK desk images, preset AI results, one-click sample readings and a screen-recording walkthrough - a page that explains a flow.</li><li><b>v2.0 (10 Nov)</b>: rebuilt as a real POC at the parent's request. All preset results and sample fills removed; a real photo is analysed with Canvas; all five checks must be answered; lux must be typed or explicitly skipped; conclusions are generated from the actual inputs; local records and a genuine before/after data comparison were added. On video the child is really using the tool, not pressing demo buttons.</li><li><b>v2.1 (10 Nov, found by the child)</b>: looking at the nine-cell statistics he said 'these two are not consistent' - the brightest cell showed a cell number while the darkest showed a brightness value. Both now read 'Cell N (value)', and the darkest cell index is computed.</li><li><b>v2.2 (10 Nov, found by the child)</b>: looking at the check card he asked 'do we only fix one thing each time?' - several checks failed but only one appeared. The main 'one thing to fix today' stays; a new 'I also noticed N more things' list shows the rest, plus 'fix one at a time, then measure again'. Records and the comparison table now include the number of items to fix.</li><li><b>Next, v3</b>: multimodal reading through a backend proxy; piano practice and grandparent phone-use scenes; ten-person survey summary.</li></ol>",
+ foot:"Lamp Detective · Turn the light on the right way, starting today ｜ No eyesight test · No myopia prediction · Photos stay on this device"
+}};
+var lang="zh", STORE="lamp_detective_poc_v2";
+function T(k){return I18N[lang][k]||I18N.zh[k]||k;}
+function F(s,o){for(var k in o){s=s.split("{"+k+"}").join(o[k]);}return s;}
+function setLang(l){
+ lang=l;
+ document.getElementById("bZh").className=l==="zh"?"on":"";
+ document.getElementById("bEn").className=l==="en"?"on":"";
+ document.getElementById("hEn").textContent=l==="zh"?"Lamp Detective: Is Our Light On Right?":"灯下小侦探 · 我家那盏灯开对了吗";
+ document.documentElement.lang=l==="zh"?"zh-CN":"en";
+ renderAll();
+}
+function renderAll(){
+ var i,els=document.querySelectorAll("[data-i18n]");
+ for(i=0;i<els.length;i++)els[i].textContent=T(els[i].getAttribute("data-i18n"));
+ els=document.querySelectorAll("[data-i18n-html]");
+ for(i=0;i<els.length;i++)els[i].innerHTML=T(els[i].getAttribute("data-i18n-html"));
+ // steps
+ var st=document.getElementById("steps"),h="";
+ for(i=0;i<5;i++){
+   var cls=(i===curStep?"on":(i<curStep?"done":""));
+   h+='<div class="'+cls+'">'+(i+1)+" · "+T("steps")[i]+"</div>";
+ }
+ st.innerHTML=h;
+ buildQs(); buildLux(); renderS2(); renderLabel(); renderRec();
+ var ni=document.getElementById("lbNote");if(ni){ni.placeholder=T("lbNotePh");ni.value=LABEL.note;}
+ var lp=document.getElementById("lbPhoto");
+ if(lp&&LABEL.photo){lp.src=LABEL.photo;lp.style.display="block";lbDrop.className="drop small hidden";}
+ document.getElementById("genHint").textContent=ansCount()<5?F(T("s5need"),{n:5-ansCount()}):T("s5ready");
+ document.getElementById("bGen").disabled=ansCount()<5;
+ if(cardState)genCard();
+}
+
+/* ============ 状态 ============ */
+var curStep=0, IMG=null, STAT=null, ANS=[null,null,null,null,null], LUX={vals:[null,null,null,null,null,null,null,null,null],level:null,avg:null,ratio:null,min:null,max:null,skipped:false};
+var LABEL={photo:null,found:[],note:""};
+var LABEL_KEYS=["lbF1","lbF2","lbF3","lbF4","lbF5","lbF6"];
+var RECS=[], cardState=null;
+try{RECS=JSON.parse(localStorage.getItem(STORE)||"[]");}catch(e){RECS=[];}
+
+function step(n){curStep=Math.max(curStep,n);var st=document.getElementById("steps"),h="";
+ for(var i=0;i<5;i++){var cls=(i===curStep?"on":(i<curStep?"done":""));h+='<div class="'+cls+'">'+(i+1)+" · "+T("steps")[i]+"</div>";}
+ st.innerHTML=h;}
+
+/* ============ Step 1: 真实照片 ============ */
+var drop=document.getElementById("drop"), fileInput=document.getElementById("file");
+drop.onclick=function(){fileInput.click();};
+drop.ondragover=function(e){e.preventDefault();drop.className="drop over";};
+drop.ondragleave=function(){drop.className="drop";};
+drop.ondrop=function(e){e.preventDefault();drop.className="drop";if(e.dataTransfer.files[0])loadFile(e.dataTransfer.files[0]);};
+fileInput.onchange=function(){if(fileInput.files[0])loadFile(fileInput.files[0]);};
+function loadFile(f){
+ if(!f.type||f.type.indexOf("image")<0)return;
+ var r=new FileReader();
+ r.onload=function(e){
+   var im=new Image();
+   im.onload=function(){
+     IMG={src:e.target.result,w:im.width,h:im.height,name:f.name||""};
+     var p=document.getElementById("photo");p.src=IMG.src;p.style.display="block";
+     document.getElementById("rechoose").className="";
+     document.getElementById("drop").className="drop hidden";
+     STAT=analyse(im);
+     step(1);renderS2();renderAll();
+   };
+   im.src=e.target.result;
+ };
+ r.readAsDataURL(f);
+}
+/* 真实的 Canvas 逐像素分析：九格相对亮度 + 统计量 */
+function analyse(im){
+ var W=180,H=120,c=document.createElement("canvas"),ctx=c.getContext("2d");
+ c.width=W;c.height=H;
+ var ir=im.width/im.height, cr=W/H, sx=0,sy=0,sw=im.width,sh=im.height;
+ if(ir>cr){sh=im.height;sw=sh*cr;sx=(im.width-sw)/2;}
+ else{sw=im.width;sh=sw/cr;sy=(im.height-sh)/2;}
+ ctx.drawImage(im,sx,sy,sw,sh,0,0,W,H);
+ var d;
+ try{d=ctx.getImageData(0,0,W,H).data;}catch(e){return null;}
+ var sum=new Array(9).fill(0),cnt=new Array(9).fill(0),tot=0,tot2=0,n=0,cells=[];
+ for(var y=0;y<H;y+=2){for(var x=0;x<W;x+=2){
+   var i=(y*W+x)*4,L=0.299*d[i]+0.587*d[i+1]+0.114*d[i+2];
+   var ci=Math.min(2,Math.floor(y/(H/3)))*3+Math.min(2,Math.floor(x/(W/3)));
+   sum[ci]+=L;cnt[ci]++;tot+=L;tot2+=L*L;n++;
+ }}
+ for(var k=0;k<9;k++)cells.push(cnt[k]?sum[k]/cnt[k]:0);
+ var avg=tot/n, sd=Math.sqrt(Math.max(0,tot2/n-avg*avg));
+ var mx=Math.max.apply(null,cells),mn=Math.min.apply(null,cells);
+ var mi=cells.indexOf(mx), di=cells.indexOf(mn);
+ return {cells:cells,avg:avg,sd:sd,max:mx,min:mn,ratio:mx/Math.max(mn,1),brightest:mi+1,darkest:di+1};
+}
+function renderS2(){
+ var body=document.getElementById("s2body"),empty=document.getElementById("s2empty");
+ if(!STAT){body.className="hidden";empty.className="warnbox";return;}
+ body.className="";empty.className="warnbox hidden";
+ var h="",i;
+ for(i=0;i<9;i++){
+   var v=STAT.cells[i],bg="rgba(18,122,98,"+(0.06+0.55*(v/255)).toFixed(2)+")";
+   h+='<div class="c" style="background:'+bg+'">'+F(T("s2cell"),{n:i+1})+"<b>"+v.toFixed(0)+"</b></div>";
+ }
+ document.getElementById("cells").innerHTML=h;
+ function kv(l,v){return '<div class="it"><span>'+l+"</span><b>"+v+"</b></div>";}
+ function kvCell(l,cell,v){return '<div class="it"><span>'+l+'</span><b class="sm2">'+F(T("s2cell"),{n:cell})+'<small>('+v.toFixed(0)+')</small></b></div>';}
+ document.getElementById("kvs").innerHTML=
+   kv(T("s2avg"),STAT.avg.toFixed(0))+kvCell(T("s2max"),STAT.brightest,STAT.max)+
+   kvCell(T("s2min"),STAT.darkest,STAT.min)+kv(T("s2ratio"),STAT.ratio.toFixed(2)+" ×")+
+   kv(T("s2spread"),STAT.sd.toFixed(1))+"<div class='it'><span>&nbsp;</span><b style='font-size:11px'>"+T("s2unit")+"</b></div>";
+ var c=[];
+ if(STAT.ratio>=1.8)c.push(F(T("clSpot"),{n:STAT.brightest,r:STAT.ratio.toFixed(1)}));
+ else c.push(T("clEven"));
+ if(STAT.avg<80)c.push(F(T("clDark"),{a:STAT.avg.toFixed(0)}));
+ else if(STAT.avg>185)c.push(F(T("clBright"),{a:STAT.avg.toFixed(0)}));
+ if(STAT.brightest<=3)c.push(T("clTop"));
+ if(STAT.sd/STAT.avg>=0.28)c.push(F(T("clMid"),{v:STAT.sd.toFixed(1)}));
+ h="";for(i=0;i<c.length;i++)h+="<li>"+c[i]+"</li>";
+ document.getElementById("clues").innerHTML=h;
+}
+function imgClue(){
+ if(!STAT)return "";
+ if(STAT.ratio>=1.8)return F(T("clSpot"),{n:STAT.brightest,r:STAT.ratio.toFixed(1)});
+ return T("clEven");
+}
+
+/* ============ 铭牌：第 5 题的小助手 ============ */
+var lbDrop=document.getElementById("lbDrop"), lbFile=document.getElementById("lbFile");
+lbDrop.onclick=function(){lbFile.click();};
+lbDrop.ondragover=function(e){e.preventDefault();lbDrop.className="drop small over";};
+lbDrop.ondragleave=function(){lbDrop.className="drop small";};
+lbDrop.ondrop=function(e){e.preventDefault();lbDrop.className="drop small";if(e.dataTransfer.files[0])loadLabelFile(e.dataTransfer.files[0]);};
+lbFile.onchange=function(){if(lbFile.files[0])loadLabelFile(lbFile.files[0]);};
+function loadLabelFile(f){
+ if(!f.type||f.type.indexOf("image")<0)return;
+ var r=new FileReader();
+ r.onload=function(e){
+   LABEL.photo=e.target.result;
+   var p=document.getElementById("lbPhoto");p.src=LABEL.photo;p.style.display="block";
+   lbDrop.className="drop small hidden";
+   renderLabel();
+ };
+ r.readAsDataURL(f);
+}
+function toggleFound(i){
+ var k=LABEL.found.indexOf(i);
+ if(k>=0)LABEL.found.splice(k,1);else LABEL.found.push(i);
+ renderLabel();
+}
+function renderLabel(){
+ var h="",i;
+ for(i=0;i<LABEL_KEYS.length;i++){
+   var on=LABEL.found.indexOf(i)>=0;
+   h+='<label class="chk'+(on?" on":"")+'"><input type="checkbox" '+(on?"checked":"")+
+      ' onchange="toggleFound('+i+')"> '+T(LABEL_KEYS[i])+"</label>";
+ }
+ document.getElementById("lbFound").innerHTML=h;
+}
+function labelSummary(){
+ if(!LABEL.photo&&!LABEL.found.length&&!LABEL.note)return T("cLabelNo");
+ var a=[],i;
+ if(LABEL.photo)a.push(T("cLabelYes"));
+ for(i=0;i<LABEL.found.length;i++)a.push(T(LABEL_KEYS[LABEL.found[i]]));
+ if(LABEL.note)a.push("\u300c"+LABEL.note+"\u300d");
+ return a.join(" \uff5c ");
+}
+
+/* ============ Step 3: 五题逐题真答 ============ */
+function buildQs(){
+ var h="",i;
+ for(i=0;i<5;i++){
+   var sel=ANS[i];
+   h+='<div class="q"><div class="qt"><em>'+(i+1)+".</em>"+T("qs")[i]+"</div>"+
+      '<div class="opts">'+
+      '<button class="'+(sel==="y"?"sel":"")+'" onclick="setAns('+i+',\'y\')">'+T("yes")+"</button>"+
+      '<button class="'+(sel==="n"?"sel no":"")+'" onclick="setAns('+i+',\'n\')">'+T("no")+"</button>"+
+      '<button class="'+(sel==="u"?"sel mb":"")+'" onclick="setAns('+i+',\'u\')">'+T("unsure")+"</button>"+
+      "</div>";
+   if(i===3&&STAT)h+='<div class="clue">'+F(T("clueFrom"),{t:imgClue()})+"</div>";
+   h+='<div class="why" onclick="var n=this.nextElementSibling;n.className=n.className.indexOf(\'show\')>=0?\'whytxt\':\'whytxt show\'">'+T("why")+"</div>"+
+      '<div class="whytxt">'+T("whys")[i]+"</div></div>";
+ }
+ document.getElementById("qs").innerHTML=h;
+ document.getElementById("qprog").textContent=ansCount()+" / 5";
+}
+function setAns(i,v){ANS[i]=v;buildQs();step(2);
+ document.getElementById("genHint").textContent=ansCount()<5?F(T("s5need"),{n:5-ansCount()}):T("s5ready");
+ document.getElementById("bGen").disabled=ansCount()<5;
+}
+function ansCount(){var n=0;for(var i=0;i<5;i++)if(ANS[i])n++;return n;}
+function passed(){var n=0;for(var i=0;i<5;i++)if(ANS[i]==="y")n++;return n;}
+
+/* ============ Step 4: 照度手工填 ============ */
+function buildLux(){
+ var h="",i;
+ for(i=0;i<9;i++){
+   var v=LUX.vals[i]===null?"":LUX.vals[i];
+   h+="<div><label>"+F(T("s4cell"),{n:i+1})+"</label>"+
+      '<input type="number" inputmode="decimal" min="0" max="100000" id="lx'+i+'" value="'+v+'" oninput="LUX.vals['+i+']=this.value===\'\'?null:Number(this.value);LUX.level=null;"></div>';
+ }
+ document.getElementById("luxgrid").innerHTML=h;
+ renderLuxOut();
+}
+function calcLux(){
+ var a=[],i;
+ for(i=0;i<9;i++)if(LUX.vals[i]!==null&&!isNaN(LUX.vals[i])&&LUX.vals[i]>=0)a.push(Number(LUX.vals[i]));
+ if(a.length<3){document.getElementById("luxout").innerHTML='<div class="result na">'+F(T("s4few"),{n:a.length})+"</div>";return;}
+ var sum=0,mx=-1,mn=1e9;
+ for(i=0;i<a.length;i++){sum+=a[i];if(a[i]>mx)mx=a[i];if(a[i]<mn)mn=a[i];}
+ var avg=sum/a.length, ratio=mx/Math.max(mn,0.1);
+ LUX.skipped=false;LUX.avg=avg;LUX.min=mn;LUX.max=mx;LUX.ratio=ratio;
+ LUX.level=avg<300?"dim":(ratio>2?"uneven":"ok");
+ step(3);renderLuxOut();
+}
+function skipLux(){
+ for(var i=0;i<9;i++){LUX.vals[i]=null;var e=document.getElementById("lx"+i);if(e)e.value="";}
+ LUX.skipped=true;LUX.level=null;LUX.avg=null;LUX.ratio=null;LUX.min=null;LUX.max=null;
+ step(3);renderLuxOut();
+}
+function renderLuxOut(){
+ var o=document.getElementById("luxout"),h="",n=0,i;
+ for(i=0;i<9;i++)if(LUX.vals[i]!==null&&LUX.vals[i]!=="")n++;
+ if(LUX.skipped){o.innerHTML='<div class="result na">'+T("s4skipmsg")+"</div>";return;}
+ if(!LUX.level){o.innerHTML='<div class="result na">'+F(T("s4filled"),{n:n})+"</div>";return;}
+ function kv(l,v){return '<div class="it"><span>'+l+"</span><b>"+v+"</b></div>";}
+ h='<div class="kv">'+kv(T("s4avgL"),LUX.avg.toFixed(0)+" lx")+kv(T("s4minL"),LUX.min.toFixed(0))+
+   kv(T("s4maxL"),LUX.max.toFixed(0))+kv(T("s4ratioL"),LUX.ratio.toFixed(2)+" ×")+"</div>";
+ var cls=LUX.level==="dim"?"bad":(LUX.level==="uneven"?"mid":"good");
+ var txt=LUX.level==="dim"?T("s4dim"):(LUX.level==="uneven"?T("s4uneven"):T("s4ok"));
+ o.innerHTML=h+'<div class="result '+cls+'">'+txt+"</div>";
+}
+
+/* ============ Step 5: 真实汇总 ============ */
+function oneThing(){
+ for(var i=0;i<5;i++)if(ANS[i]==="n")return {k:i+1,t:T("one"+(i+1)),how:T("how"+(i+1))};
+ return {k:0,t:T("one0"),how:""};
+}
+function fixCount(){var n=0;for(var i=0;i<5;i++)if(ANS[i]==="n")n++;return n;}
+function findings(){
+ var a=[],i;
+ for(i=0;i<5;i++){
+   if(ANS[i]==="n")a.push({idx:i+1,type:"n",title:T("one"+(i+1)),how:T("how"+(i+1))});
+   else if(ANS[i]==="u")a.push({idx:i+1,type:"u",title:T("qs")[i],how:""});
+ }
+ return a;
+}
+function genCard(){
+ if(ansCount()<5)return;
+ var o=oneThing(), d=new Date();
+ var dt=d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)+" "+("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+ var ansRows="",i;
+ for(i=0;i<5;i++){
+   var v=ANS[i]==="y"?T("yes"):(ANS[i]==="n"?T("no"):T("unsure"));
+   ansRows+="<tr><th>"+(i+1)+". "+T("qs")[i]+"</th><td>"+v+"</td></tr>";
+ }
+ var all=findings(), rest=[],i2;
+ for(i2=0;i2<all.length;i2++)if(!(all[i2].type==="n"&&all[i2].idx===o.k))rest.push(all[i2]);
+ var moreHtml="";
+ if(rest.length){
+   var lis="",f;
+   for(i2=0;i2<rest.length;i2++){
+     f=rest[i2];
+     lis+="<li><b>"+F(T("moreItem"),{n:f.idx})+"</b>";
+     lis+=(f.type==="u"?"（"+T("unsure")+"）":"")+" "+f.title;
+     if(f.type==="n")lis+="<br><span class='mh'>"+T("cHow")+"："+f.how+"</span>";
+     lis+="</li>";
+   }
+   moreHtml='<div class="more"><div class="moreT">'+F(T("moreT"),{n:rest.length})+"</div><ol>"+lis+"</ol>"+
+            '<div class="moreN">'+T("moreN")+"</div></div>";
+ }else if(o.k>0){
+   moreHtml='<div class="more"><div class="moreN">'+T("moreNone")+" "+T("moreN")+"</div></div>";
+ }
+ var imgTxt=STAT?(F(T("s2ratio"),{})+" "+STAT.ratio.toFixed(2)+" × ｜ "+T("s2avg")+" "+STAT.avg.toFixed(0)+" ｜ "+T("s2max")+" "+F(T("s2cell"),{n:STAT.brightest})+" ("+STAT.max.toFixed(0)+") ｜ "+T("s2min")+" "+F(T("s2cell"),{n:STAT.darkest})+" ("+STAT.min.toFixed(0)+")"):T("cImgNo");
+ var luxTxt;
+ if(LUX.skipped)luxTxt=T("cLuxNo");
+ else if(LUX.level){
+   var lv=LUX.level==="dim"?T("s4dim"):(LUX.level==="uneven"?T("s4uneven"):T("s4ok"));
+   luxTxt=T("s4avgL")+" "+LUX.avg.toFixed(0)+" lx ｜ "+T("s4ratioL")+" "+LUX.ratio.toFixed(2)+" × ｜ "+lv;
+ }else luxTxt=T("cLuxNo");
+ var h='<div class="card" id="theCard"><h3>'+T("cTitle")+"</h3>"+
+   '<p class="cen">'+T("cSub")+"</p>"+
+   "<table>"+
+   "<tr><th>"+T("cTime")+"</th><td>"+dt+"</td></tr>"+
+   "<tr><th>"+T("cPhoto")+"</th><td>"+(IMG?T("cPhotoYes"):T("cPhotoNo"))+"</td></tr>"+
+   "<tr><th>"+T("cImg")+"</th><td>"+imgTxt+"</td></tr>"+
+   "<tr><th>"+T("cLabel")+"</th><td>"+labelSummary()+"</td></tr>"+
+   "</table>"+
+   "<table>"+ansRows+"</table>"+
+   "<table><tr><th>"+T("cLux")+"</th><td>"+luxTxt+"</td></tr></table>"+
+   '<div class="onething">'+T("cOne")+"： "+o.t+"</div>"+
+   (o.how?"<p style='font-size:13.5px'><b>"+T("cHow")+"：</b>"+o.how+"</p>":"")+
+   moreHtml+
+   "<p style='font-size:12px;color:#6b716f'><b>"+T("cBasis")+"：</b>"+T("basis")+"</p>"+
+   '<div class="disclaim">'+T("cDisclaim")+"</div></div>";
+ document.getElementById("cardBox").innerHTML=h;
+ document.getElementById("recBox").className="no-print reclist";
+ step(4);
+ cardState={dt:dt,one:o,imgTxt:imgTxt,luxTxt:luxTxt,ansRows:ansRows};
+ var st=document.getElementById("steps"),s="";
+ for(i=0;i<5;i++){var cls=(i===curStep?"on":(i<curStep?"done":""));s+='<div class="'+cls+'">'+(i+1)+" · "+T("steps")[i]+"</div>";}
+ st.innerHTML=s;
+}
+function saveRec(){
+ if(!cardState)return;
+ RECS.push({dt:cardState.dt,avg:LUX.avg,ratio:LUX.ratio,imgRatio:STAT?STAT.ratio:null,
+            pass:passed(),fix:fixCount(),one:cardState.one.t,ans:ANS.slice(0),label:labelSummary()});
+ try{localStorage.setItem(STORE,JSON.stringify(RECS));}catch(e){}
+ renderRec();
+}
+function renderRec(){
+ var box=document.getElementById("recList"),h="",i;
+ if(!RECS.length){box.innerHTML='<div style="font-size:12.5px;color:#6b716f">'+T("s5norec")+"</div>";return;}
+ h='<div style="font-size:12.5px;color:#6b716f;margin-bottom:7px">'+F(T("s5saved"),{n:RECS.length})+"</div>";
+ for(i=0;i<RECS.length;i++){
+   h+='<div class="recitem"><input type="checkbox" id="rc'+i+'"><span class="sp">'+
+      F(T("recTag"),{n:i+1})+" · "+RECS[i].dt+" · "+RECS[i].pass+"/5 · "+
+      (RECS[i].avg===null?T("recNo"):RECS[i].avg.toFixed(0)+" lx")+"</span></div>";
+ }
+ box.innerHTML=h;
+}
+function compareRec(){
+ var a=[],i;
+ for(i=0;i<RECS.length;i++){var e=document.getElementById("rc"+i);if(e&&e.checked)a.push(i);}
+ var o=document.getElementById("cmpBox");
+ if(a.length!==2){o.innerHTML='<div class="warnbox" style="margin-top:10px">'+T("cmpNeed")+"</div>";return;}
+ var A=RECS[a[0]],B=RECS[a[1]];
+ function row(k,x,y){return "<tr><th>"+T(k)+"</th><td>"+x+"</td><td>"+y+"</td></tr>";}
+ function fmt(v,suf){return v===null||v===undefined?T("recNo"):Number(v).toFixed(2)+(suf||"");}
+ o.innerHTML="<h3 style='font-size:15px;margin:16px 0 0;color:#123b3a'>"+T("cmpTitle")+"</h3>"+
+   '<table class="cmp"><tr><th>'+T("cmpItem")+"</th><th>"+T("cmpA")+"</th><th>"+T("cmpB")+"</th></tr>"+
+   row("cTime",A.dt,B.dt)+
+   row("cmpAvg",A.avg===null?T("recNo"):A.avg.toFixed(0)+" lx",B.avg===null?T("recNo"):B.avg.toFixed(0)+" lx")+
+   row("cmpRatio",fmt(A.ratio," ×"),fmt(B.ratio," ×"))+
+   row("cmpImg",fmt(A.imgRatio," ×"),fmt(B.imgRatio," ×"))+
+   row("cmpPass",A.pass+"/5",B.pass+"/5")+
+   row("cmpFix",(A.fix===undefined?"-":A.fix)+"/5",(B.fix===undefined?"-":B.fix)+"/5")+
+   row("cmpLabel",A.label||"-",B.label||"-")+
+   row("cmpOne",A.one,B.one)+"</table>";
+}
+renderAll();
+</script>
+</body>
+</html>
